@@ -1,0 +1,563 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="iris_hilly_sar">
+
+    <!-- Keep the physics setup from the known-working Iris runway world. -->
+    <physics name="1ms" type="ignore">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-navsat-system"
+            name="gz::sim::systems::NavSat"/>
+
+    <scene>
+      <ambient>1.0 1.0 1.0 1.0</ambient>
+      <background>0.72 0.78 0.84 1.0</background>
+      <sky/>
+      <grid>false</grid>
+      <shadows>true</shadows>
+    </scene>
+
+    <spherical_coordinates>
+      <latitude_deg>-35.363262</latitude_deg>
+      <longitude_deg>149.165237</longitude_deg>
+      <elevation>584</elevation>
+      <heading_deg>0</heading_deg>
+      <surface_model>EARTH_WGS84</surface_model>
+    </spherical_coordinates>
+
+    <gravity>0 0 -9.8066</gravity>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 20 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.4 0.4 0.4 1</specular>
+      <direction>-0.5 0.2 -0.9</direction>
+    </light>
+
+    <!-- =================================================================
+         Terrain: 100 m x 100 m heightmap, max height 9 m.
+         - Flat launch pad (z = 0) at the origin, radius 8 m.
+         - Flat clearings under each victim.
+         - Grass on low ground, sand on mid slopes, rock above 5 m.
+         Terrain heights at the key points (from sar_terrain_heights.txt):
+           launch pad (0,0)         : 0.00 m
+           victim_1 (2.5,-24)       : 2.68 m (lying, body z 2.83) - wp8 turn
+           victim_2 (5.5,24)        : 2.68 m (lying, body z 2.83) - wp7 turn
+           victim_3 (20.0,24.0)     : 4.62 m (lying, body z 4.77) - on wp11->12 lane
+         ================================================================= -->
+    <include>
+      <uri>model://hilly_terrain</uri>
+      <name>hilly_terrain</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+    <!-- Crash site: small debris field next to victim_1, so the search has
+         a plausible story. Visual only, except the two bigger boxes. -->
+    <model name="crash_debris_1">
+      <static>true</static>
+      <pose>11.4 -20.0 3.16 0 0 0.5</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.2 0.8 0.25</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.2 0.8 0.25</size></box></geometry>
+          <material>
+            <ambient>0.35 0.22 0.10 1</ambient>
+            <diffuse>0.42 0.26 0.12 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="crash_debris_2">
+      <static>true</static>
+      <pose>14.6 -22.3 4.54 0 0.4 1.1</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.9 0.7 0.18</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.9 0.7 0.18</size></box></geometry>
+          <material>
+            <ambient>0.30 0.20 0.10 1</ambient>
+            <diffuse>0.38 0.24 0.11 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Orange rescue tarp near victim_3: high-contrast feature the camera
+         can see from the air. -->
+    <model name="rescue_tarp">
+      <static>true</static>
+      <pose>0 0 0.02 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>2.0 1.5 0.04</size></box></geometry>
+          <material>
+            <ambient>0.85 0.35 0.05 1</ambient>
+            <diffuse>0.95 0.45 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- A few rocks on the hills (visual + simple collision). -->
+    <model name="rock_1">
+      <static>true</static>
+      <pose>28 22 7.15 0 0 0.3</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><sphere><radius>0.8</radius></sphere></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><sphere><radius>0.8</radius></sphere></geometry>
+          <material>
+            <ambient>0.30 0.30 0.30 1</ambient>
+            <diffuse>0.40 0.40 0.40 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rock_2">
+      <static>true</static>
+      <pose>-29 28 6.86 0 0 -0.6</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><sphere><radius>0.6</radius></sphere></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><sphere><radius>0.6</radius></sphere></geometry>
+          <material>
+            <ambient>0.28 0.28 0.28 1</ambient>
+            <diffuse>0.38 0.38 0.38 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Low bushes: visual only, no physics cost. -->
+    <model name="bush_1">
+      <static>true</static>
+      <pose>17 -3 1.28 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><sphere><radius>0.7</radius></sphere></geometry>
+          <material>
+            <ambient>0.10 0.28 0.08 1</ambient>
+            <diffuse>0.14 0.36 0.10 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="bush_2">
+      <static>true</static>
+      <pose>-9 14 1.36 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><sphere><radius>0.9</radius></sphere></geometry>
+          <material>
+            <ambient>0.10 0.28 0.08 1</ambient>
+            <diffuse>0.14 0.36 0.10 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="bush_3">
+      <static>true</static>
+      <pose>22 -18 4.76 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><sphere><radius>0.8</radius></sphere></geometry>
+          <material>
+            <ambient>0.10 0.28 0.08 1</ambient>
+            <diffuse>0.14 0.36 0.10 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+
+
+    <!-- Vegetation and rocks for scene realism (visual only). -->
+
+    <model name="tree_1">
+      <static>true</static>
+      <pose>0 18 1.60 0 0 0.3</pose>
+      <link name="link">
+        <visual name="trunk">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.23 0.14 0.07 1</ambient>
+            <diffuse>0.30 0.19 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 2.4 0 0 0</pose>
+          <geometry><cone><radius>1.2</radius><length>2.6</length></cone></geometry>
+          <material>
+            <ambient>0.07 0.16 0.05 1</ambient>
+            <diffuse>0.10 0.22 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="tree_2">
+      <static>true</static>
+      <pose>-8 20 3.46 0 0 -0.5</pose>
+      <link name="link">
+        <visual name="trunk">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.23 0.14 0.07 1</ambient>
+            <diffuse>0.30 0.19 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 2.4 0 0 0</pose>
+          <geometry><cone><radius>1.2</radius><length>2.6</length></cone></geometry>
+          <material>
+            <ambient>0.07 0.16 0.05 1</ambient>
+            <diffuse>0.10 0.22 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="tree_3">
+      <static>true</static>
+      <pose>6 19 2.89 0 0 0.9</pose>
+      <link name="link">
+        <visual name="trunk">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.23 0.14 0.07 1</ambient>
+            <diffuse>0.30 0.19 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 2.4 0 0 0</pose>
+          <geometry><cone><radius>1.2</radius><length>2.6</length></cone></geometry>
+          <material>
+            <ambient>0.07 0.16 0.05 1</ambient>
+            <diffuse>0.10 0.22 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="tree_4">
+      <static>true</static>
+      <pose>16 -16 3.02 0 0 0.0</pose>
+      <link name="link">
+        <visual name="trunk">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.23 0.14 0.07 1</ambient>
+            <diffuse>0.30 0.19 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 2.4 0 0 0</pose>
+          <geometry><cone><radius>1.2</radius><length>2.6</length></cone></geometry>
+          <material>
+            <ambient>0.07 0.16 0.05 1</ambient>
+            <diffuse>0.10 0.22 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="tree_5">
+      <static>true</static>
+      <pose>-16 -2 0.75 0 0 1.2</pose>
+      <link name="link">
+        <visual name="trunk">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.23 0.14 0.07 1</ambient>
+            <diffuse>0.30 0.19 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 2.4 0 0 0</pose>
+          <geometry><cone><radius>1.2</radius><length>2.6</length></cone></geometry>
+          <material>
+            <ambient>0.07 0.16 0.05 1</ambient>
+            <diffuse>0.10 0.22 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="tree_6">
+      <static>true</static>
+      <pose>20 6 0.90 0 0 -0.8</pose>
+      <link name="link">
+        <visual name="trunk">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.23 0.14 0.07 1</ambient>
+            <diffuse>0.30 0.19 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 2.4 0 0 0</pose>
+          <geometry><cone><radius>1.2</radius><length>2.6</length></cone></geometry>
+          <material>
+            <ambient>0.07 0.16 0.05 1</ambient>
+            <diffuse>0.10 0.22 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="tree_7">
+      <static>true</static>
+      <pose>-22 -18 3.04 0 0 0.4</pose>
+      <link name="link">
+        <visual name="trunk">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.23 0.14 0.07 1</ambient>
+            <diffuse>0.30 0.19 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 2.4 0 0 0</pose>
+          <geometry><cone><radius>1.2</radius><length>2.6</length></cone></geometry>
+          <material>
+            <ambient>0.07 0.16 0.05 1</ambient>
+            <diffuse>0.10 0.22 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="tree_8">
+      <static>true</static>
+      <pose>24 -8 1.52 0 0 0.0</pose>
+      <link name="link">
+        <visual name="trunk">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.23 0.14 0.07 1</ambient>
+            <diffuse>0.30 0.19 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 2.4 0 0 0</pose>
+          <geometry><cone><radius>1.2</radius><length>2.6</length></cone></geometry>
+          <material>
+            <ambient>0.07 0.16 0.05 1</ambient>
+            <diffuse>0.10 0.22 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="tree_9">
+      <static>true</static>
+      <pose>-6 -30 1.78 0 0 -1.0</pose>
+      <link name="link">
+        <visual name="trunk">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.23 0.14 0.07 1</ambient>
+            <diffuse>0.30 0.19 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 2.4 0 0 0</pose>
+          <geometry><cone><radius>1.2</radius><length>2.6</length></cone></geometry>
+          <material>
+            <ambient>0.07 0.16 0.05 1</ambient>
+            <diffuse>0.10 0.22 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="tree_10">
+      <static>true</static>
+      <pose>12 -30 4.99 0 0 0.7</pose>
+      <link name="link">
+        <visual name="trunk">
+          <pose>0 0 0.75 0 0 0</pose>
+          <geometry><cylinder><radius>0.14</radius><length>1.5</length></cylinder></geometry>
+          <material>
+            <ambient>0.23 0.14 0.07 1</ambient>
+            <diffuse>0.30 0.19 0.09 1</diffuse>
+          </material>
+        </visual>
+        <visual name="foliage">
+          <pose>0 0 2.4 0 0 0</pose>
+          <geometry><cone><radius>1.2</radius><length>2.6</length></cone></geometry>
+          <material>
+            <ambient>0.07 0.16 0.05 1</ambient>
+            <diffuse>0.10 0.22 0.07 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rock_3">
+      <static>true</static>
+      <pose>25 -20 5.95 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><sphere><radius>0.9</radius></sphere></geometry>
+          <material>
+            <ambient>0.26 0.25 0.24 1</ambient>
+            <diffuse>0.35 0.34 0.32 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rock_4">
+      <static>true</static>
+      <pose>-25 -14 3.25 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><sphere><radius>0.7</radius></sphere></geometry>
+          <material>
+            <ambient>0.26 0.25 0.24 1</ambient>
+            <diffuse>0.35 0.34 0.32 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="rock_5">
+      <static>true</static>
+      <pose>18 26 4.73 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><sphere><radius>1.1</radius></sphere></geometry>
+          <material>
+            <ambient>0.26 0.25 0.24 1</ambient>
+            <diffuse>0.35 0.34 0.32 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="bush_4">
+      <static>true</static>
+      <pose>10 17 3.95 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><sphere><radius>0.9</radius></sphere></geometry>
+          <material>
+            <ambient>0.09 0.22 0.06 1</ambient>
+            <diffuse>0.12 0.28 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="bush_5">
+      <static>true</static>
+      <pose>-12 -24 3.96 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><sphere><radius>0.75</radius></sphere></geometry>
+          <material>
+            <ambient>0.09 0.22 0.06 1</ambient>
+            <diffuse>0.12 0.28 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="bush_6">
+      <static>true</static>
+      <pose>20 -2 1.40 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><sphere><radius>0.85</radius></sphere></geometry>
+          <material>
+            <ambient>0.09 0.22 0.06 1</ambient>
+            <diffuse>0.12 0.28 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="bush_7">
+      <static>true</static>
+      <pose>-18 16 2.83 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><sphere><radius>0.8</radius></sphere></geometry>
+          <material>
+            <ambient>0.09 0.22 0.06 1</ambient>
+            <diffuse>0.12 0.28 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Known Iris-with-gimbal model, spawned on the flat spawn area
+         (terrain height 0 there, so keep the original 0.2 m z). -->
+    <include>
+      <uri>model://iris_with_gimbal</uri>
+      <name>iris_sar</name>
+      <pose>0 0 0.2 0 0 1.57079632679</pose>
+    </include>
+
+    <!-- Three SAR targets, each standing on its flat clearing
+         (z = clearing height, feet at ground level). -->
+    <include>
+      <uri>model://person_standing</uri>
+      <name>victim_1</name>
+      <pose>2.5 -24.0 2.83 3.14 -1.57 2.6</pose>
+      <static>true</static>
+    </include>
+
+    <include>
+      <uri>model://person_standing</uri>
+      <name>victim_2</name>
+      <pose>5.5 24.0 2.83 3.14 -1.57 -1.94</pose>
+      <static>true</static>
+    </include>
+
+    <include>
+      <uri>model://person_standing</uri>
+      <name>victim_3</name>
+      <pose>20.0 24.0 4.77 3.17 -1.57 2.44</pose>
+      <static>true</static>
+    </include>
+
+  </world>
+</sdf>

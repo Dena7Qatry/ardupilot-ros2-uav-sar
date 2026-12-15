@@ -1,0 +1,17 @@
+# colcon
+build/
+install/
+log/
+# python
+__pycache__/
+*.pyc
+.*.swp
+# ArduPilot SITL runtime output
+eeprom.bin
+mav.tlog*
+logs/
+terrain/
+# YOLO weights (auto-downloaded)
+*.pt
+demo_output/
+demo_output*/

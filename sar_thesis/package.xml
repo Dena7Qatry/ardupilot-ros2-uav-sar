@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>sar_thesis</name>
+  <version>0.0.0</version>
+  <description>Autonomous UAV search-and-rescue mission (FSM) and YOLOv8n-pose person detection for ArduPilot SITL + Gazebo via AP_DDS</description>
+  <maintainer email="dena@todo.todo">dena</maintainer>
+  <license>TODO: License declaration</license>
+
+  <depend>rclpy</depend>
+  <depend>ardupilot_msgs</depend>
+  <depend>geographic_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>vision_msgs</depend>
+  <depend>cv_bridge</depend>
+  <!-- runtime pip dependency: install with `pip install ultralytics`
+       (brings torch). Not resolvable by rosdep; documented for the reader. -->
+  <exec_depend>python3-ultralytics</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

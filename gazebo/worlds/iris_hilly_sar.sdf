@@ -1,0 +1,111 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="iris_hilly_sar">
+
+    <!-- Keep the exact simple physics setup from the known-working Iris runway world. -->
+    <physics name="1ms" type="ignore">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Required Gazebo systems. -->
+    <plugin filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-imu-system"
+            name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-navsat-system"
+            name="gz::sim::systems::NavSat"/>
+
+    <scene>
+      <ambient>1.0 1.0 1.0 1.0</ambient>
+      <background>0.72 0.78 0.84 1.0</background>
+      <sky/>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- Same georeference as the working Iris runway world. -->
+    <spherical_coordinates>
+      <latitude_deg>-35.363262</latitude_deg>
+      <longitude_deg>149.165237</longitude_deg>
+      <elevation>584</elevation>
+      <heading_deg>0</heading_deg>
+      <surface_model>EARTH_WGS84</surface_model>
+    </spherical_coordinates>
+
+    <gravity>0 0 -9.8066</gravity>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 20 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.4 0.4 0.4 1</specular>
+      <direction>-0.5 0.2 -0.9</direction>
+    </light>
+
+    <!-- Lightweight local rolling terrain.
+         The PNG must stay next to this SDF unless the URI is changed. -->
+    <model name="hilly_terrain">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <heightmap>
+              <uri>file:///home/dena/ardu_ws/src/ardupilot_gazebo/worlds/hilly_sar_heightmap.png</uri>
+              <size>80 80 8</size>
+              <pos>0 0 0</pos>
+            </heightmap>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <heightmap>
+              <uri>file:///home/dena/ardu_ws/src/ardupilot_gazebo/worlds/hilly_sar_heightmap.png</uri>
+              <size>80 80 8</size>
+              <pos>0 0 0</pos>
+            </heightmap>
+          </geometry>
+          <material>
+            <ambient>0.22 0.38 0.16 1</ambient>
+            <diffuse>0.30 0.48 0.20 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Use the exact Iris-with-gimbal model and pose that worked in the runway world. -->
+    <include>
+      <uri>model://iris_with_gimbal</uri>
+      <name>iris_sar</name>
+      <pose>0 0 3.0 0 0 1.57079632679</pose>
+    </include>
+
+    <!-- Three local standing-person models.  Their z values are kept above
+         the terrain so they are visible and do not start underground. -->
+    <include>
+      <uri>model://person_standing</uri>
+      <name>victim_1</name>
+      <pose>12 -10 3.0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://person_standing</uri>
+      <name>victim_2</name>
+      <pose>-15 8 3.0 0 0 1.2</pose>
+    </include>
+
+    <include>
+      <uri>model://person_standing</uri>
+      <name>victim_3</name>
+      <pose>5 18 3.0 0 0 -0.7</pose>
+    </include>
+
+  </world>
+</sdf>

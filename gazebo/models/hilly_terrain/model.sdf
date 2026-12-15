@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="hilly_terrain">
+    <static>true</static>
+    <link name="link">
+
+      <!-- Low-poly mesh terrain (generated from hilly_sar_heightmap.png by
+           worlds/make_hilly_sar_terrain_mesh.py).
+           Meshes are used instead of a heightmap because:
+           - this GPU cannot compile the ogre2 heightmap shaders, and
+           - dartsim does not implement heightmap collision. -->
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>model://hilly_terrain/meshes/terrain.obj</uri>
+          </mesh>
+        </geometry>
+      </collision>
+
+      <visual name="visual">
+        <cast_shadows>true</cast_shadows>
+        <geometry>
+          <mesh>
+            <uri>model://hilly_terrain/meshes/terrain.obj</uri>
+          </mesh>
+        </geometry>
+        <!-- material comes from meshes/terrain.mtl (tiled grass texture) -->
+      </visual>
+
+    </link>
+  </model>
+</sdf>

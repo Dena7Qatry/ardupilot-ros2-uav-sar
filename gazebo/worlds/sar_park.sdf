@@ -1,0 +1,81 @@
+<sdf version='1.10'>
+  <world name='default'>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"></plugin>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"></plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"></plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"></plugin>
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"></plugin>
+
+    <scene>
+      <sky>
+        <clouds>
+          <speed>12</speed>
+        </clouds>
+      </sky>
+      <ambient>0.949999988 0.949999988 0.949999988 1</ambient>
+      <background>0.300000012 0.300000012 0.300000012 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>37.413533999999999</latitude_deg>
+      <longitude_deg>-121.996561</longitude_deg>
+      <elevation>1.3</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <physics name="1ms" type="ignore">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+      
+    <gravity>0 0 -9.8065999999999995</gravity>
+    <magnetic_field>6.0000000000000002e-06 2.3e-05 -4.1999999999999998e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/VentuRobotics/models/baylands</uri>
+      <name>baylands_01</name>
+      <pose>0 0 -1.3 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/dena/ardu_ws/src/ardupilot_gazebo/models/iris_with_gimbal</uri>
+      <name>iris_sar</name>
+      <pose>-0.010656295069133898 0.00095187528439110596 0.13383725205913796 -0.13674326543499388 0.0059965682445137494 1.5742065721787191</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person</uri>
+      <name>victim_1</name>
+      <pose>7.9520947343586235 -8.0959954489672068 0.42283626265340746 1.637418364419607 -0.067559739551148704 -0.21075808007376975</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person</uri>
+      <name>victim_2</name>
+      <pose>14.682173951223852 8.9490301522813738 1.1181957641777562 -1.9795580039837504 -0.60915306659624269 0.22974631645971183</pose>
+    </include>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Standing person</uri>
+      <name>victim_3</name>
+      <pose>-11.932002473742486 -40.152535938878657 -0.69071111460970702 -1.621983487147588 -0.0034268417627499018 3.1234832940606116</pose>
+    </include>
+    <light name='sun' type='directional'>
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.5 0.10000000000000001 -0.90000000000000002</direction>
+      <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+      <specular>0.800000012 0.800000012 0.800000012 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <linear>0.01</linear>
+        <constant>0.90000000000000002</constant>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+  </world>
+</sdf>
