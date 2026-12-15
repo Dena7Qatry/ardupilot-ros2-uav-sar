@@ -3,8 +3,8 @@
 Code, simulation world and report for the MSc dissertation:
 
 > **Vision-Based Autonomous UAV Search and Rescue with ArduPilot SITL and ROS 2: Integration of Person Detection, Mission Verification and Victim Localisation**
-> Dena Qatry — MSc Artificial Intelligence, Berlin School of Business and Innovation (BSBI) / University for the Creative Arts (UCA), 2026
-> Supervisor: Dr. Abhilash Bandam
+> Dena Qatry - MSc Artificial Intelligence, Berlin School of Business and Innovation (BSBI) / University for the Creative Arts (UCA), 2026
+
 
 📄 **Full report:** [`docs/QATRY_Dissertation_BSBI_UCA.pdf`](docs/QATRY_Dissertation_BSBI_UCA.pdf)
 
@@ -17,7 +17,7 @@ Code, simulation world and report for the MSc dissertation:
 
 ▶️ **[Download the full demo video (2:38, MP4)](https://github.com/Dena7Qatry/ardupilot-ros2-uav-sar/raw/main/media/sar_demo.mp4)**: a time-lapse of the whole mission. The main view is a chase camera. The top-right inset shows the onboard camera with YOLOv8n-pose detections and the live mission log.
 
-The UAV autonomously takes off, flies a 12-waypoint lawnmower search over hilly terrain, pauses to verify YOLOv8n-pose person detections, publishes geo-located victim reports, returns home and lands — with no manual intervention.
+The UAV autonomously takes off, flies a 12-waypoint lawnmower search over hilly terrain, pauses to verify YOLOv8n-pose person detections, publishes geo-located victim reports, returns home and lands with no manual intervention.
 
 ---
 
